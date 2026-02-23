@@ -34,7 +34,7 @@ services:
       - "3306:3306"
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: basic_db
+      MYSQL_DATABASE: carwashservice_db
       MYSQL_USER: student
       MYSQL_PASSWORD: student
     volumes:
