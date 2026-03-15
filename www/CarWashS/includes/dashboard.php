@@ -229,7 +229,7 @@ foreach ($service_sales as &$service) {
 </svg>
                     </div>
                     <h3>Total Sales</h3>
-                    <p class="metric-value">$<?php echo number_format($total_sales, 2); ?></p>
+                    <p class="metric-value">₱<?php echo number_format($total_sales, 2); ?></p>
                     <p class="metric-label">Last 6 Months</p>
                     <?php if ($growth_percentage != 0): ?>
                         <div class="growth-indicator <?php echo $growth_percentage > 0 ? 'positive' : 'negative'; ?>">
@@ -248,7 +248,7 @@ foreach ($service_sales as &$service) {
 </svg>
                     </div>
                     <h3>Average Monthly</h3>
-                    <p class="metric-value">$<?php echo number_format($total_sales / max(1, count($sales_data)), 2); ?></p>
+                    <p class="metric-value">₱<?php echo number_format($total_sales / max(1, count($sales_data)), 2); ?></p>
                     <p class="metric-label">Revenue</p>
                     <div class="metric-percentage">
                         <span class="percentage-text">100%</span>
@@ -266,7 +266,7 @@ foreach ($service_sales as &$service) {
                     <?php foreach ($sales_data as $data): ?>
                         <div class="sales-item">
                             <span class="sales-date"><?php echo date('M Y', strtotime($data['month'] . '-01')); ?></span>
-                            <span class="sales-amount">$<?php echo number_format($data['total_sales'], 2); ?></span>
+                            <span class="sales-amount">₱<?php echo number_format($data['total_sales'], 2); ?></span>
                         </div>
                     <?php endforeach; ?>
                 <?php else: ?>

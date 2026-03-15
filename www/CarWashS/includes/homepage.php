@@ -75,7 +75,7 @@ include 'db_connect.php';
               echo "<div class=\"stat-icon services\"><img src=\"droplet-half.png\" width=\"70\" height=\"70\"></div>";
               echo "<div class=\"stat-content\">";
               echo "<h3 style=\"margin-top:0\">$name</h3>";
-              echo "<p class=\"stat-value\" style=\"font-size:1.75rem;margin:0.5rem 0\">\$$price</p>";
+              echo "<p class=\"stat-value\" style=\"font-size:1.75rem;margin:0.5rem 0\">₱$price</p>";
               echo "<p class=\"muted\" style=\"font-size:0.85rem;margin:0.5rem 0;line-height:1.4\">$desc</p>";
               echo "</div>";
               echo "</div>";

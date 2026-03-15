@@ -72,7 +72,7 @@ if (!$booking) {
             <div id="paymentSummary" style="background: rgba(51, 153, 204, 0.06); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem; border-left: 4px solid var(--accent);">
           <p style="margin: 0.5rem 0;"><strong>Client:</strong> <?php echo htmlspecialchars($booking['client_name']); ?></p>
           <?php if (!empty($booking['service_name'])): ?><p style="margin: 0.5rem 0;"><strong>Service:</strong> <?php echo htmlspecialchars($booking['service_name']); ?></p><?php endif; ?>
-          <p style="margin: 0.5rem 0; font-size: 1.25rem; color: var(--accent-2);"><strong>Amount: $<?php echo number_format($booking['price'], 2); ?></strong></p>
+          <p style="margin: 0.5rem 0; font-size: 1.25rem; color: var(--accent-2);"><strong>Amount: ₱<?php echo number_format($booking['price'], 2); ?></strong></p>
           <div id="paymentMethodInfo" style="margin-top:6px;color:var(--muted);display:none">Payment Method: <span id="payMethod" style="font-weight:700;color:var(--accent-2)"></span></div>
         </div>
             <?php $booking_status = isset($booking['status']) ? strtolower($booking['status']) : 'booked'; ?>
@@ -110,7 +110,6 @@ if (!$booking) {
                 <select id="paymentMethod" name="method" required style="width:100%;">
                   <option value="cash">Cash</option>
                   <option value="card">Card</option>
-                  <option value="check">Check</option>
                 </select>
 
                 <label>Change</label>

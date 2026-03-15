@@ -1727,3 +1727,224 @@ select::-ms-expand { display: none; }
     flex-wrap: wrap;
   }
 }
+
+/* ===== RESPONSIVE ATTENDEE TABLE: MOBILE CARD LAYOUT (320px - 767px) ===== */
+@media (max-width: 767px) {
+  /* Convert table to card layout */
+  .styled-table {
+    min-width: auto;
+    display: block;
+  }
+
+  .styled-table thead {
+    display: none;
+  }
+
+  .styled-table tbody {
+    display: block;
+  }
+
+  .styled-table tr {
+    display: block;
+    margin-bottom: 16px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .styled-table tr:hover {
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), inset 0 0 8px rgba(51, 153, 204, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .styled-table td {
+    display: block;
+    padding: 12px 0;
+    border-bottom: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    text-align: left;
+    position: relative;
+    padding-left: 120px;
+  }
+
+  .styled-table td:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  /* Show data-label attributes as labels */
+  .styled-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    font-weight: 600;
+    color: var(--accent-2);
+    min-width: 100px;
+    padding-right: 10px;
+    text-transform: capitalize;
+  }
+
+  /* Search bar to full width on mobile */
+  .table-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .table-header h2 {
+    margin: 0;
+  }
+
+  .table-actions {
+    display: flex;
+    width: 100%;
+  }
+
+  .table-actions input {
+    width: 100%;
+    flex: 1;
+  }
+
+  /* Ensure form is responsive on mobile */
+  .table-wrap {
+    overflow: visible;
+  }
+
+  /* Touch-friendly button sizing */
+  .btn {
+    min-height: 44px;
+    padding: 12px 16px;
+    font-size: 1rem;
+  }
+
+  /* Ensure form inputs are full width */
+  input[type=text],
+  input[type=password],
+  input[type=email],
+  input[type=number],
+  input[type=datetime-local],
+  input[type=date],
+  input[type=time],
+  textarea,
+  select {
+    min-height: 44px;
+  }
+}
+
+/* ===== RESPONSIVE ATTENDEE TABLE: TABLET OPTIMIZATION (768px - 1023px) ===== */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Optimize table for tablet */
+  .styled-table {
+    min-width: 680px;
+  }
+
+  .styled-table thead th {
+    padding: 10px 10px;
+    font-size: 0.9rem;
+  }
+
+  .styled-table td {
+    padding: 10px 10px;
+    font-size: 0.9rem;
+  }
+
+  /* Stack search on tablet if needed */
+  .table-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .table-actions input {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  /* Responsive buttons for tablet */
+  .btn {
+    min-height: 42px;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+  }
+}
+
+/* ===== RESPONSIVE ATTENDEE TABLE: DESKTOP LAYOUT (1024px+) ===== */
+@media (min-width: 1024px) {
+  /* Keep existing desktop table layout */
+  .styled-table {
+    min-width: auto;
+  }
+
+  .styled-table thead {
+    display: table-header-group;
+  }
+
+  .styled-table tbody {
+    display: table-row-group;
+  }
+
+  .styled-table tr {
+    display: table-row;
+    margin-bottom: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .styled-table tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+    box-shadow: inset 0 0 8px rgba(51, 153, 204, 0.1);
+    transform: none;
+  }
+
+  .styled-table td {
+    display: table-cell;
+    padding: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+    border-radius: 0;
+    position: relative;
+    padding-left: 12px;
+  }
+
+  .styled-table td::before {
+    display: none;
+  }
+}
+
+/* ===== EXTRA SMALL DEVICES (max-width: 480px) ===== */
+@media (max-width: 480px) {
+  .styled-table tr {
+    margin-bottom: 14px;
+    padding: 14px;
+  }
+
+  .styled-table td {
+    padding: 10px 0;
+    padding-left: 100px;
+    font-size: 0.88rem;
+  }
+
+  .styled-table td::before {
+    min-width: 90px;
+    font-size: 0.8rem;
+  }
+
+  .table-header h2 {
+    font-size: 1.2rem;
+  }
+
+  .btn {
+    min-height: 40px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+
+  label {
+    font-size: 0.85rem;
+  }
+}
